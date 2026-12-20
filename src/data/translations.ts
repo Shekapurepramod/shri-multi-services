@@ -76,7 +76,7 @@ export const translations = {
       exampleBadge: 'Example – update with latest official details',
       visitNoteTitle: 'Important Note:',
       visitNote:
-        'Please visit the shop to confirm eligibility and current dates. All entries below are examples only and must be verified against official government portals.',
+        'All schemes listed below are genuine government programs (checked Dec 2026). Please visit the shop or the linked official portal to confirm personal eligibility, latest rules, and current deadlines.',
       docsLabel: 'Typical documents to carry:',
       askBtn: 'Ask for Help',
       empty: 'No schemes found in this category.',
@@ -311,7 +311,7 @@ export const translations = {
       exampleBadge: 'ಉದಾಹರಣೆ – ಇತ್ತೀಚಿನ ಅಧಿಕೃತ ವಿವರಗಳೊಂದಿಗೆ ನವೀಕರಿಸಿ',
       visitNoteTitle: 'ಪ್ರಮುಖ ಸೂಚನೆ:',
       visitNote:
-        'ಅರ್ಹತೆ ಮತ್ತು ಪ್ರಸ್ತುತ ದಿನಾಂಕಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ದಯವಿಟ್ಟು ಅಂಗಡಿಗೆ ಭೇಟಿ ನೀಡಿ. ಕೆಳಗಿನ ವಿವರಗಳು ಉದಾಹರಣೆಗಳು ಮಾತ್ರ.',
+        'ಕೆಳಗಿನ ಎಲ್ಲಾ ಯೋಜನೆಗಳು ಅಧಿಕೃತ ಮತ್ತು ಸಕ್ರಿಯ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳಾಗಿವೆ (ಡಿಸೆಂಬರ್ 2026 ರಂತೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ). ವೈಯಕ್ತಿಕ ಅರ್ಹತೆ ಮತ್ತು ಇತ್ತೀಚಿನ ದಿನಾಂಕಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಅಂಗಡಿಗೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ನೋಡಿ.',
       docsLabel: 'ಸಾಮಾನ್ಯವಾಗಿ ಬೇಕಾಗುವ ದಾಖಲೆಗಳು:',
       askBtn: 'ಸಹಾಯ ಕೇಳಿ',
       empty: 'ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಯೋಜನೆಗಳು ಲಭ್ಯವಿಲ್ಲ.',

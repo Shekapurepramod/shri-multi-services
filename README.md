@@ -173,7 +173,7 @@ Edit **`src/config/siteConfig.ts`** — all `[PLACEHOLDER]` values live there in
 - [ ] **Working Hours** — Confirm Mon–Sat and Sunday hours in `siteConfig.ts` (`[CONFIRM HOURS]`) and `index.html` (`openingHours`)
 - [ ] **`[DEF FOUNDATION REGISTRATION DETAILS – OPTIONAL]`** — Replace or set to empty string `''` in `src/config/siteConfig.ts`
 - [ ] **Environment Variables** — Set `OWNER_EMAIL`, `GMAIL_USER`, and your real 16-char `GMAIL_APP_PASSWORD` in Vercel (and local `.env`)
-- [ ] **Official Scheme Verification** — Verify all entries in `src/data/schemes.ts` (amounts, dates, eligibility) and set `isExample: false` once confirmed
+- [x] **Official Scheme Verification** — All 10 schemes verified as genuine & active (Dec 2026) with official portal links in `src/data/schemes.ts` (keep checking personal eligibility/seasonal deadlines)
 - [ ] **Kannada Proofreading** — Review all lines tagged `PROOFREAD` in `src/data/translations.ts`, `src/data/services.ts`, `src/data/schemes.ts`, `src/data/gallery.ts`, and `src/config/siteConfig.ts`
 - [ ] **Live Domain URL** — Update `shrimultiservices.vercel.app` in `public/sitemap.xml`, `public/robots.txt`, and `index.html`
 - [ ] **Optional Extra Photos** — Add photos for awareness meetings, school sessions, and available services if desired, then run `npm run optimize:images`
