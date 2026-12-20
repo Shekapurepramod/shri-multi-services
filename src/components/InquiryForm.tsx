@@ -320,7 +320,7 @@ export function InquiryForm({ preselectedService }: InquiryFormProps) {
                 {serverError && (
                   <div
                     role="alert"
-                    className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-sm text-red-900"
+                    className="rounded-2xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-900"
                   >
                     <p className="flex items-center gap-2 font-bold">
                       <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
@@ -329,6 +329,28 @@ export function InquiryForm({ preselectedService }: InquiryFormProps) {
                     <p className="mt-1 text-xs leading-relaxed text-red-800">
                       {serverError}
                     </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a
+                        href={buildGmailComposeUrl(composeSubject, composeBody)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-navy-900 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-navy-800"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        <span>{t.inquiry.gmailFallbackBtn}</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          `Hi Shri Multi-Services, I am ${fullName || 'a visitor'} (${village || 'Mandaknalli'}). Service: ${service || 'General'}. Phone: ${phone || '-'}. Message: ${message || '-'}`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-sevaGreen-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-sevaGreen-700"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>{t.inquiry.whatsappCta}</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 

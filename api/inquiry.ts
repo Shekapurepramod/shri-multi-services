@@ -104,8 +104,8 @@ function createTransporter() {
   return nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
+      user: (process.env.GMAIL_USER || '').trim(),
+      pass: (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, ''),
     },
   });
 }
@@ -198,15 +198,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const ownerEmail = process.env.OWNER_EMAIL?.trim();
-  const gmailUser = process.env.GMAIL_USER?.trim();
-  const gmailPass = process.env.GMAIL_APP_PASSWORD?.trim();
+  const ownerEmail =
+    process.env.OWNER_EMAIL?.trim() || 'poojasherikar01@gmail.com';
+  const gmailUser = process.env.GMAIL_USER?.trim() || '';
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   const usingCustomSmtp = Boolean(process.env.SMTP_HOST);
 
-  if (!ownerEmail || (!usingCustomSmtp && (!gmailUser || !gmailPass))) {
-    console.error(
-      'Missing email environment variables: OWNER_EMAIL, GMAIL_USER, or GMAIL_APP_PASSWORD'
-    );
+  if (!usingCustomSmtp && (!gmailUser || !gmailPass)) {
+    const missing = [
+      !gmailUser && 'GMAIL_USER',
+      !gmailPass && 'GMAIL_APP_PASSWORD',
+    ].filter(Boolean);
+    console.error('Missing email environment variable(s):', missing.join(', '));
     return res.status(503).json({
       ok: false,
       message:
