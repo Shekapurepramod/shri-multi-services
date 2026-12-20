@@ -16,7 +16,7 @@ export const siteConfig = {
   phoneHref: '+918088940788',
   whatsappDisplay: '+91 80889 40788',
   whatsappNumber: '918088940788',
-  contactEmail: 'shekapure1223@gmail.com',
+  contactEmail: 'poojasherikar01@gmail.com',
 
   // Location (verified public location details)
   addressLine1: '[SHOP / LANDMARK ADDRESS], Mandaknalli',
@@ -33,11 +33,10 @@ export const siteConfig = {
   sundayEn: 'Sunday: Closed / By Appointment [CONFIRM]',
   sundayKn: 'ಭಾನುವಾರ: ರಜೆ / ಮುಂಚಿತ ಮಾಹಿತಿ ಮೂಲಕ [ಖಚಿತಪಡಿಸಿ]',
 
-  // Google Maps embed & directions links for Mandaknalli, Bidar, Karnataka 585226
+  // Google Maps embed & exact shared location link for Shri Multi-Services, Mandaknalli
   mapEmbedUrl:
-    'https://maps.google.com/maps?q=Mandaknalli,+Bidar,+Karnataka+585226&t=&z=13&ie=UTF8&iwloc=&output=embed',
-  mapDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Mandaknalli,+Bidar,+Karnataka+585226',
+    'https://maps.google.com/maps?q=Mandaknalli,+Bidar,+Karnataka+585226&t=&z=14&ie=UTF8&iwloc=&output=embed',
+  mapDirectionsUrl: 'https://share.google/vbL6Pr4Ubo1IEyhOc',
 
   // Placeholder registration / foundation info (leave blank or replace when ready)
   foundationRegNote: '[DEF FOUNDATION REGISTRATION DETAILS – OPTIONAL]',

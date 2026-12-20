@@ -12,6 +12,7 @@ import {
   buildWhatsAppUrl,
   siteConfig,
 } from '../config/siteConfig';
+import shopFrontImg from '../assets/gallery/shri-multi-services-shop-front.webp';
 
 export function ContactLocation() {
   const { lang, t } = useLanguage();
@@ -119,29 +120,51 @@ export function ContactLocation() {
             </div>
           </div>
 
-          {/* Google Map Embed */}
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-navy-100 bg-slate-100 shadow-card lg:col-span-7">
-            <iframe
-              title={t.contact.mapTitle}
-              src={siteConfig.mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="min-h-[340px] w-full flex-1 border-0 sm:min-h-[420px]"
-              allowFullScreen
-            />
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-navy-950 px-5 py-3.5 text-white">
-              <span className="text-sm font-semibold">
-                Mandaknalli, Bidar Taluk, Karnataka – 585226
-              </span>
-              <a
-                href={siteConfig.mapDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-saffron-500 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-saffron-400"
-              >
-                <span>{t.contact.directionsBtn}</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+          {/* Shop Front Photo + Google Map Embed */}
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            <div className="overflow-hidden rounded-3xl border border-navy-100 bg-slate-100 shadow-card">
+              <div className="relative">
+                <img
+                  src={shopFrontImg}
+                  alt={
+                    lang === 'kn'
+                      ? 'ಮಂದಕನಳ್ಳಿಯಲ್ಲಿರುವ ಶ್ರೀ ಮಲ್ಟಿ-ಸರ್ವೀಸಸ್ ಅಂಗಡಿ ಹೊರನೋಟ'
+                      : 'Front entrance of Shri Multi-Services center in Mandaknalli'
+                  }
+                  loading="lazy"
+                  className="h-44 w-full object-cover sm:h-52"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-navy-950/80 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                  {lang === 'kn'
+                    ? 'ನಮ್ಮ ಕೇಂದ್ರ – ಮಂದಕನಳ್ಳಿ'
+                    : 'Our Shop Entrance – Mandaknalli'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col overflow-hidden rounded-3xl border border-navy-100 bg-slate-100 shadow-card">
+              <iframe
+                title={t.contact.mapTitle}
+                src={siteConfig.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="min-h-[280px] w-full flex-1 border-0 sm:min-h-[320px]"
+                allowFullScreen
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-navy-950 px-5 py-3.5 text-white">
+                <span className="text-sm font-semibold">
+                  Mandaknalli, Bidar Taluk, Karnataka – 585226
+                </span>
+                <a
+                  href={siteConfig.mapDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-saffron-500 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-saffron-400"
+                >
+                  <span>{t.contact.directionsBtn}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

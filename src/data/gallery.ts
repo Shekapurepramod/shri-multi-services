@@ -17,6 +17,14 @@ const captionOverrides: Record<
   string,
   Omit<GalleryItem, 'id' | 'src' | 'fileName'>
 > = {
+  'shri-multi-services-shop-front': {
+    captionEn: 'Shri Multi-Services Shop Front – Mandaknalli',
+    captionKn: 'ಶ್ರೀ ಮಲ್ಟಿ-ಸರ್ವೀಸಸ್ ಅಂಗಡಿ ಹೊರನೋಟ – ಮಂದಕನಳ್ಳಿ', // PROOFREAD
+    category: 'service',
+    altEn:
+      'Front entrance of Shri Multi-Services center in Mandaknalli with blue doorway decorated with marigold flower garlands',
+    altKn: 'ಮಂದಕನಳ್ಳಿಯಲ್ಲಿರುವ ಶ್ರೀ ಮಲ್ಟಿ-ಸರ್ವೀಸಸ್ ಕೇಂದ್ರದ ಪ್ರವೇಶ ದ್ವಾರದ ಹೊರನೋಟ', // PROOFREAD
+  },
   'shop-photo-img-20261216-wa0005': {
     captionEn: 'Ribbon-Cutting Inauguration of Shri Multi-Services',
     captionKn: 'ಶ್ರೀ ಮಲ್ಟಿ-ಸರ್ವೀಸಸ್ ರಿಬ್ಬನ್ ಕಟಿಂಗ್ ಉದ್ಘಾಟನಾ ಸಮಾರಂಭ', // PROOFREAD
@@ -119,6 +127,7 @@ function titleFromSlug(slug: string): string {
 }
 
 const preferredOrder = [
+  'shri-multi-services-shop-front',
   'shop-photo-img-20261216-wa0005',
   'shop-photo-img-20261216-wa0006',
   'shop-photo-img-20261216-wa0014',

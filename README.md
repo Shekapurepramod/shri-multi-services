@@ -49,8 +49,8 @@ shri-multi-services/
 
 ## Gallery Photos Privacy Note
 
-All **12 photos** from your uploaded `SHREE_SHOP_IMAGES.zip` were extracted, inspected, and compressed to WebP:
-- **11 photos** are live in the **Our Activities** gallery (inauguration ceremony, lamp lighting, team photo, Mandaknalli inauguration meeting, Bidar school student awareness session, Kangankot women's digital literacy sessions, center guidance session, and DEF 25th Anniversary posters).
+All **12 photos** from `SHREE_SHOP_IMAGES.zip` plus your storefront entrance photo were inspected and compressed to WebP:
+- **12 photos** are live in the **Our Activities** gallery (shop entrance, inauguration ceremony, lamp lighting, team photo, Mandaknalli inauguration meeting, Bidar school student awareness session, Kangankot women's digital literacy sessions, center guidance session, and DEF 25th Anniversary posters). The shop entrance photo is also displayed in the **Contact & Location** section.
 - **1 photo (`IMG-20261216-WA0011.jpg`) was intentionally excluded for privacy** because it shows a courier shipping label with two personal mobile numbers and full home/office street addresses. Do not publish raw shipping labels on a public website.
 - Note: Three folders inside your zip (`meetings of updates of from related mettings/`, `schools awareness of online services/`, and `services are available/`) were empty. Whenever you add photos for them, see **How to Add Gallery Photos** below!
 
@@ -166,8 +166,10 @@ Edit **`src/config/siteConfig.ts`** — all `[PLACEHOLDER]` values live there in
 - [x] **Owner Name** — Set to `Pooja Sherikar` in `src/config/siteConfig.ts`
 - [x] **Phone** — Set to `+91 80889 40788` (`tel:+918088940788`) in `src/config/siteConfig.ts`, `index.html` JSON-LD, and `api/inquiry.ts`
 - [x] **WhatsApp** — Set to `+91 80889 40788` (`https://wa.me/918088940788?...`) in `src/config/siteConfig.ts`
-- [x] **Contact Email** — Set to `shekapure1223@gmail.com` in `src/config/siteConfig.ts`, `index.html` JSON-LD, and `.env.example`
-- [ ] **`[SHOP / LANDMARK ADDRESS]`** — Add exact shop number / landmark in `addressLine1`, `addressFull`, and `addressKn` inside `src/config/siteConfig.ts`
+- [x] **Owner Email** — Set to `poojasherikar01@gmail.com` in `src/config/siteConfig.ts`, `index.html` JSON-LD, and `.env.example`
+- [x] **Google Maps Location Link** — Set to `https://share.google/vbL6Pr4Ubo1IEyhOc` in `src/config/siteConfig.ts` and `index.html` (`hasMap`)
+- [x] **Shop Entrance Photo** — Added `shri-multi-services-shop-front.webp` (43 KB) to the Gallery (now 12 live photos) and Contact section
+- [ ] **`[SHOP / LANDMARK ADDRESS]`** — Add exact shop number / landmark text in `addressLine1`, `addressFull`, and `addressKn` inside `src/config/siteConfig.ts`
 - [ ] **Working Hours** — Confirm Mon–Sat and Sunday hours in `siteConfig.ts` (`[CONFIRM HOURS]`) and `index.html` (`openingHours`)
 - [ ] **`[DEF FOUNDATION REGISTRATION DETAILS – OPTIONAL]`** — Replace or set to empty string `''` in `src/config/siteConfig.ts`
 - [ ] **Environment Variables** — Set `OWNER_EMAIL`, `GMAIL_USER`, and your real 16-char `GMAIL_APP_PASSWORD` in Vercel (and local `.env`)
