@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Poppins', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  html[lang='kn'] {
+    font-family: 'Noto Sans Kannada', 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #f8faff;
+    color: #0f172a;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f97316;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .bg-hero-mesh {
+    background:
+      radial-gradient(ellipse 75% 60% at 15% 18%, rgba(47, 107, 246, 0.34), transparent 65%),
+      radial-gradient(ellipse 55% 50% at 88% 22%, rgba(249, 115, 22, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 65% 88%, rgba(22, 159, 92, 0.22), transparent 62%),
+      linear-gradient(155deg, #061233 0%, #0c2463 52%, #11348f 100%);
+  }
+
+  .card-surface {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    border: 1px solid rgba(12, 36, 99, 0.08);
+    box-shadow: 0 6px 24px -10px rgba(12, 36, 99, 0.12);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+}
+
+/* Lightweight CSS animations used by the fallback hero (no JS animation loop needed) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-3deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 8.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}

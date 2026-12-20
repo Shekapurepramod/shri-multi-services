@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the URL below after deploying to your custom domain or Vercel URL
+Sitemap: https://shrimultiservices.vercel.app/sitemap.xml
