@@ -13,6 +13,7 @@ import {
   siteConfig,
 } from '../config/siteConfig';
 import shopFrontImg from '../assets/gallery/shri-multi-services-shop-front.webp';
+import { ArchiveDrawerReveal } from './motion/ArchiveMotion';
 
 export function ContactLocation() {
   const { lang, t } = useLanguage();
@@ -27,7 +28,7 @@ export function ContactLocation() {
       icon: MapPin,
       label: t.contact.addressLabel,
       value: lang === 'kn' ? siteConfig.addressKn : siteConfig.addressFull,
-      accent: 'bg-navy-100 text-navy-800',
+      accent: 'bg-archive-950 text-cyber-400',
     },
     {
       icon: Phone,
@@ -39,7 +40,7 @@ export function ContactLocation() {
       icon: MessageCircle,
       label: t.contact.whatsappLabel,
       value: siteConfig.whatsappDisplay,
-      accent: 'bg-sevaGreen-100 text-sevaGreen-700',
+      accent: 'bg-cyber-50 text-cyber-700 ring-1 ring-cyber-500/25',
     },
     {
       icon: Clock,
@@ -48,7 +49,7 @@ export function ContactLocation() {
         lang === 'kn'
           ? `${siteConfig.hoursKn} • ${siteConfig.sundayKn}`
           : `${siteConfig.hoursEn} • ${siteConfig.sundayEn}`,
-      accent: 'bg-navy-100 text-navy-800',
+      accent: 'bg-archive-950 text-cyber-400',
     },
     {
       icon: UserCheck,
@@ -59,29 +60,30 @@ export function ContactLocation() {
   ];
 
   return (
-    <section id="contact" className="section-padding bg-white">
+    <section id="contact" className="section-padding bg-archive-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-navy-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800">
+        <ArchiveDrawerReveal className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-archive-600/15 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-archive-900">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyber-500" />
             {t.contact.eyebrow}
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-archive-950 sm:text-4xl">
             {t.contact.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
             {t.contact.subtitle}
           </p>
-        </div>
+        </ArchiveDrawerReveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Contact details */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <ArchiveDrawerReveal direction="left" className="flex flex-col gap-4 lg:col-span-5">
             {details.map((row) => {
               const Icon = row.icon;
               return (
                 <div
                   key={row.label}
-                  className="card-surface flex items-start gap-4 rounded-2xl p-4"
+                  className="card-surface flex items-start gap-4 rounded-2xl p-4 transition-shadow hover:shadow-cyber"
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${row.accent}`}
@@ -89,10 +91,10 @@ export function ContactLocation() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-archive-500">
                       {row.label}
                     </p>
-                    <p className="mt-0.5 break-words text-sm font-semibold leading-relaxed text-navy-950 sm:text-base">
+                    <p className="mt-0.5 break-words text-sm font-semibold leading-relaxed text-archive-950 sm:text-base">
                       {row.value}
                     </p>
                   </div>
@@ -103,26 +105,26 @@ export function ContactLocation() {
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
                 href={buildCallHref()}
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-navy-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-navy-800"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-archive-950 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-archive-800"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 text-cyber-400" />
                 <span>{t.contact.callBtn}</span>
               </a>
               <a
                 href={buildWhatsAppUrl(waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-sevaGreen-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-sevaGreen-700"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-cyber-500 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-cyber-400"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{t.contact.whatsappBtn}</span>
               </a>
             </div>
-          </div>
+          </ArchiveDrawerReveal>
 
           {/* Shop Front Photo + Google Map Embed */}
-          <div className="flex flex-col gap-4 lg:col-span-7">
-            <div className="overflow-hidden rounded-3xl border border-navy-100 bg-slate-100 shadow-card">
+          <ArchiveDrawerReveal direction="right" className="flex flex-col gap-4 lg:col-span-7">
+            <div className="corner-marks overflow-hidden rounded-3xl border border-archive-600/20 bg-white shadow-card">
               <div className="relative">
                 <img
                   src={shopFrontImg}
@@ -134,15 +136,15 @@ export function ContactLocation() {
                   loading="lazy"
                   className="h-44 w-full object-cover sm:h-52"
                 />
-                <span className="absolute bottom-3 left-3 rounded-full bg-navy-950/80 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                <span className="absolute bottom-3 left-3 rounded-full border border-cyber-500/40 bg-archive-950/85 px-3.5 py-1 font-mono text-[11px] font-bold text-cyber-300 backdrop-blur-sm">
                   {lang === 'kn'
                     ? 'ನಮ್ಮ ಕೇಂದ್ರ – ಮಂದಕನಳ್ಳಿ'
-                    : 'Our Shop Entrance – Mandaknalli'}
+                    : '[LOC] Our Shop Entrance – Mandaknalli'}
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col overflow-hidden rounded-3xl border border-navy-100 bg-slate-100 shadow-card">
+            <div className="flex flex-1 flex-col overflow-hidden rounded-3xl border border-archive-600/20 bg-slate-100 shadow-card">
               <iframe
                 title={t.contact.mapTitle}
                 src={siteConfig.mapEmbedUrl}
@@ -151,22 +153,22 @@ export function ContactLocation() {
                 className="min-h-[280px] w-full flex-1 border-0 sm:min-h-[320px]"
                 allowFullScreen
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-navy-950 px-5 py-3.5 text-white">
-                <span className="text-sm font-semibold">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-archive-950 px-5 py-3.5 text-white">
+                <span className="font-mono text-xs font-semibold text-archive-100">
                   Mandaknalli, Bidar Taluk, Karnataka – 585226
                 </span>
                 <a
                   href={siteConfig.mapDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-saffron-500 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-saffron-400"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-cyber-500 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-cyber-400"
                 >
                   <span>{t.contact.directionsBtn}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
-          </div>
+          </ArchiveDrawerReveal>
         </div>
       </div>
     </section>

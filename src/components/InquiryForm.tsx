@@ -189,16 +189,17 @@ export function InquiryForm({ preselectedService }: InquiryFormProps) {
   };
 
   const inputBase =
-    'mt-1.5 block w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 transition focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200';
+    'mt-1.5 block w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 transition focus:border-cyber-500 focus:outline-none focus:ring-2 focus:ring-cyber-200';
 
   return (
-    <section id="inquiry" className="section-padding bg-[#f1f6ff]">
+    <section id="inquiry" className="section-padding bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-saffron-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-saffron-800">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyber-500/30 bg-cyber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyber-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyber-500" />
             {t.inquiry.eyebrow}
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-archive-950 sm:text-4xl">
             {t.inquiry.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-700 sm:text-lg">
@@ -207,46 +208,49 @@ export function InquiryForm({ preselectedService }: InquiryFormProps) {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left guidance sidebar */}
-          <aside className="flex flex-col justify-between rounded-3xl bg-navy-900 p-6 text-white shadow-soft sm:p-8 lg:col-span-4">
+          {/* Left obsidian archival guidance sidebar */}
+          <aside className="corner-marks flex flex-col justify-between rounded-3xl border border-archive-700 bg-archive-950 p-6 text-white shadow-soft sm:p-8 lg:col-span-4">
             <div>
-              <h3 className="text-xl font-extrabold text-white">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyber-400">
+                [ PROTOCOL // INQUIRY ]
+              </span>
+              <h3 className="mt-2 text-xl font-extrabold text-white">
                 {t.inquiry.asideTitle}
               </h3>
               <ol className="mt-6 space-y-5">
                 {t.inquiry.asideSteps.map((stepText, idx) => (
                   <li key={idx} className="flex items-start gap-3.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-saffron-500 text-sm font-extrabold text-white">
-                      {idx + 1}
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyber-500 font-mono text-sm font-extrabold text-white">
+                      0{idx + 1}
                     </span>
-                    <p className="text-sm leading-relaxed text-blue-100">
+                    <p className="text-sm leading-relaxed text-archive-300">
                       {stepText}
                     </p>
                   </li>
                 ))}
               </ol>
 
-              <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-4">
-                <p className="flex items-start gap-2.5 text-xs leading-relaxed text-blue-100">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sevaGreen-300" />
+              <div className="mt-8 rounded-2xl border border-cyber-500/30 bg-cyber-700/15 p-4">
+                <p className="flex items-start gap-2.5 text-xs leading-relaxed text-cyber-100">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyber-400" />
                   <span>{t.inquiry.privacyNote}</span>
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-white/15 pt-5 text-sm text-blue-200">
+            <div className="mt-8 border-t border-archive-700 pt-5 text-sm text-archive-300">
               <p className="font-bold text-white">{siteConfig.brandName}</p>
               <p className="mt-1 text-xs leading-relaxed">
                 {lang === 'kn' ? siteConfig.addressKn : siteConfig.addressFull}
               </p>
-              <p className="mt-2 text-xs font-semibold text-saffron-200">
+              <p className="mt-2 font-mono text-xs font-semibold text-cyber-300">
                 {t.contact.phoneLabel}: {siteConfig.phoneDisplay}
               </p>
             </div>
           </aside>
 
           {/* Main form card */}
-          <div className="rounded-3xl border border-navy-100 bg-white p-6 shadow-card sm:p-8 lg:col-span-8">
+          <div className="rounded-3xl border border-archive-600/15 bg-archive-50/70 p-6 shadow-card sm:p-8 lg:col-span-8">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}

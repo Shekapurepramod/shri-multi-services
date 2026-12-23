@@ -4,6 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Zajno Alcove-inspired archival dark & vivid emerald palette blended with trustworthy navy/saffron
+        archive: {
+          950: '#080B09',
+          900: '#0D120F',
+          850: '#131915',
+          800: '#1B221E',
+          700: '#2A312D',
+          600: '#39393D',
+          500: '#565858',
+          400: '#74856E',
+          300: '#A0ABA4',
+          100: '#E4E9E6',
+          50: '#F0F3F5',
+        },
+        cyber: {
+          50: '#ecfdf0',
+          100: '#d1fae0',
+          200: '#a3f4c0',
+          300: '#5ee88b',
+          400: '#22cf49',
+          500: '#11A414',
+          600: '#0c8510',
+          700: '#075608',
+          800: '#064007',
+          900: '#042a05',
+        },
         navy: {
           50: '#eef4ff',
           100: '#d9e6ff',
@@ -35,9 +61,9 @@ export default {
           200: '#aaeac5',
           300: '#73d8a1',
           400: '#3abe7a',
-          500: '#169f5c',
+          500: '#11A414',
           600: '#0c8048',
-          700: '#0a653b',
+          700: '#075608',
           800: '#0a5131',
           900: '#084229',
         },
@@ -45,11 +71,13 @@ export default {
       fontFamily: {
         sans: ['"Poppins"', '"Noto Sans Kannada"', 'system-ui', '-apple-system', 'sans-serif'],
         kannada: ['"Noto Sans Kannada"', '"Poppins"', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', '"SFMono-Regular"', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        soft: '0 8px 30px -12px rgba(12, 36, 99, 0.14)',
-        card: '0 4px 20px -6px rgba(12, 36, 99, 0.10)',
-        lift: '0 18px 40px -16px rgba(12, 36, 99, 0.22)',
+        soft: '0 8px 30px -12px rgba(8, 11, 9, 0.16)',
+        card: '0 4px 20px -6px rgba(8, 11, 9, 0.10)',
+        lift: '0 22px 46px -18px rgba(7, 86, 8, 0.25)',
+        cyber: '0 0 0 1px rgba(17, 164, 20, 0.35), 0 18px 40px -16px rgba(17, 164, 20, 0.28)',
       },
     },
   },

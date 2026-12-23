@@ -43,7 +43,7 @@ export const siteConfig = {
 
   // Year & site URL
   establishedYear: '[YEAR]',
-  siteUrl: import.meta.env.VITE_PUBLIC_SITE_URL || 'https://shrimultiservices.vercel.app',
+  siteUrl: import.meta.env.VITE_PUBLIC_SITE_URL || 'https://shri-multi-services.vercel.app',
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

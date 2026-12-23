@@ -20,10 +20,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <div className="min-h-screen overflow-x-clip bg-[#f8faff] text-slate-900">
+        <div className="min-h-screen overflow-x-clip bg-archive-50 text-archive-950">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-archive-950 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:ring-2 focus:ring-cyber-500"
           >
             Skip to main content
           </a>

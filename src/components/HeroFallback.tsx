@@ -1,60 +1,74 @@
-import {
-  FileText,
-  GraduationCap,
-  IndianRupee,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react';
+import { FileCheck2, FolderOpen, KeyRound, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-
 import { useLanguage } from '../context/LanguageContext';
 
 /**
- * Lightweight CSS-animated emblem shown on low-end phones, Save-Data connections,
- * prefers-reduced-motion, or while the 3D scene chunk lazy-loads.
+ * Lightweight CSS-animated archival cabinet fallback shown on low-end phones,
+ * Save-Data/2G connections, prefers-reduced-motion, or while WebGL lazy-loads.
  */
 export function HeroFallback() {
   const { lang } = useLanguage();
+
+  const drawers = [
+    { code: 'DIR-01', label: lang === 'kn' ? 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು' : 'GOVT SCHEMES', accent: 'bg-cyber-500' },
+    { code: 'DIR-02', label: lang === 'kn' ? 'SSP & ಫಾರ್ಮ್' : 'SSP & FORMS', accent: 'bg-cyber-400' },
+    { code: 'DIR-03', label: lang === 'kn' ? 'AePS & ದಾಖಲೆ' : 'AePS & DOCS', accent: 'bg-saffron-500' },
+  ];
+
   return (
     <div
-      className="relative mx-auto flex h-72 w-full max-w-md items-center justify-center sm:h-80 md:h-96"
+      className="relative mx-auto flex h-80 w-full max-w-md items-center justify-center sm:h-96"
       aria-hidden="true"
     >
-      {/* Ambient glows */}
-      <div className="animate-pulse-glow absolute h-52 w-52 rounded-full bg-saffron-500/25 blur-3xl" />
-      <div className="animate-pulse-glow absolute -left-2 top-8 h-40 w-40 rounded-full bg-navy-400/30 blur-3xl" />
+      {/* Emerald radial aura */}
+      <div className="animate-pulse-glow absolute h-56 w-56 rounded-full bg-cyber-500/25 blur-3xl" />
 
-      {/* Dashed orbital rings */}
-      <div className="absolute h-64 w-64 rounded-full border border-white/15 sm:h-72 sm:w-72" />
-      <div className="absolute h-48 w-48 rounded-full border border-dashed border-saffron-300/35 sm:h-56 sm:w-56" />
+      {/* Precision circular orbital ring */}
+      <div className="absolute h-72 w-72 rounded-full border border-cyber-500/25 sm:h-80 sm:w-80" />
 
-      {/* Central emblem */}
-      <div className="relative z-10 rounded-3xl border border-saffron-300/50 bg-navy-900/90 px-6 py-5 text-center shadow-2xl backdrop-blur-sm sm:px-8">
-        <div className="mx-auto mb-2.5 h-1.5 w-16 rounded-full bg-saffron-400" />
-        <p className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+      {/* Stylized CSS archive cabinet */}
+      <div className="relative z-10 w-64 rounded-3xl border border-archive-600/80 bg-archive-900/95 p-4 shadow-2xl sm:w-72">
+        <div className="mb-3 flex items-center justify-between border-b border-archive-700 pb-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-cyber-300">
+            <span className="h-2 w-2 rounded-full bg-cyber-500 shadow-[0_0_8px_#11A414]" />
+            ARCHIVE.ACTIVE
+          </span>
+          <span className="font-mono text-[10px] text-archive-300">585226</span>
+        </div>
+
+        <p className="text-center text-base font-extrabold tracking-tight text-white">
           {lang === 'kn' ? siteConfig.brandNameKn : siteConfig.brandName}
         </p>
-        <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-widest text-saffron-200">
-          {lang === 'kn' ? 'ಡಿಜಿಟಲ್ ಸೇವಾ • ಮಂದಕನಳ್ಳಿ' : 'Digital Seva • Mandaknalli'}
-        </p>
-        <div className="mx-auto mt-3 h-1 w-24 rounded-full bg-sevaGreen-400" />
+
+        <div className="mt-3.5 space-y-2.5">
+          {drawers.map((d, i) => (
+            <div
+              key={d.code}
+              style={{ animationDelay: `${i * 0.9}s` }}
+              className="animate-drawer-slide flex items-center justify-between rounded-xl border border-archive-600 bg-archive-850 px-3 py-2.5"
+            >
+              <div className="flex items-center gap-2">
+                <span className={`h-2 w-2 rounded-full ${d.accent}`} />
+                <span className="font-mono text-[10px] text-archive-300">{d.code}</span>
+              </div>
+              <span className="text-xs font-bold text-archive-50">{d.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Orbiting CSS-animated icon badges */}
-      <div className="animate-float-slow absolute left-4 top-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/95 text-navy-700 shadow-lg">
-        <FileText className="h-6 w-6" />
+      {/* Floating corner icons */}
+      <div className="animate-float-slow absolute left-2 top-8 flex h-11 w-11 items-center justify-center rounded-2xl border border-cyber-500/40 bg-archive-900 text-cyber-400 shadow-lg">
+        <KeyRound className="h-5 w-5" />
       </div>
-      <div className="animate-float-reverse absolute right-4 top-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-saffron-200 bg-saffron-400 text-navy-950 shadow-lg">
-        <IndianRupee className="h-6 w-6" />
+      <div className="animate-float-reverse absolute right-2 top-12 flex h-11 w-11 items-center justify-center rounded-2xl border border-saffron-400/40 bg-archive-900 text-saffron-400 shadow-lg">
+        <FolderOpen className="h-5 w-5" />
       </div>
-      <div className="animate-float-reverse absolute bottom-8 left-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-navy-700 text-white shadow-lg">
-        <GraduationCap className="h-6 w-6" />
+      <div className="animate-float-reverse absolute bottom-8 left-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-cyber-500/40 bg-archive-900 text-cyber-400 shadow-lg">
+        <FileCheck2 className="h-5 w-5" />
       </div>
-      <div className="animate-float-slow absolute bottom-6 right-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-sevaGreen-200 bg-sevaGreen-500 text-white shadow-lg">
-        <ShieldCheck className="h-6 w-6" />
-      </div>
-      <div className="animate-float-slow absolute -top-1 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-xl border border-white/20 bg-sky-500 text-white shadow-md">
-        <Smartphone className="h-5 w-5" />
+      <div className="animate-float-slow absolute bottom-6 right-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-cyber-400/50 bg-cyber-700 text-white shadow-lg">
+        <ShieldCheck className="h-5 w-5" />
       </div>
     </div>
   );
